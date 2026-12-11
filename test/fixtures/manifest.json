@@ -1,0 +1,41 @@
+{
+  "valid": [
+    {
+      "file": "valid-declarations.mcfpp",
+      "source": "F:/Project_MCFPP/mcfpp-language-support/examples/complete-mcfpp-project/src/main/mcfpp/library/syntax.mcfpp; grammar: F:/Project_MCFPP/MCFPP/src/main/antlr/mcfppParser.g4 rules templateDeclaration, enumDeclaration, functionDeclarationPart, fieldDeclaration",
+      "protectedFragments": []
+    },
+    {
+      "file": "valid-commands-strings.mcfpp",
+      "source": "F:/Project_MCFPP/mcfpp-language-support/examples/idea-plugin-validation/src/main/mcfpp/scenarios/08_version_branches.mcfpp; grammar: F:/Project_MCFPP/MCFPP/src/main/antlr/mcfppLexer.g4 modes OrgCommand and MultiLineString; parser rules orgCommandExpression and multiLineStringLiteral",
+      "protectedFragments": ["/say ${message} (${quotient})", "\"\"\"First line\nSecond line with ${message}\n\"\"\""]
+    },
+    {
+      "file": "valid-nbt-coordinates.mcfpp",
+      "source": "F:/Project_MCFPP/MCFPP/src/main/antlr/mcfppLexer.g4 tokens NBT_BYTE_ARRAY_BEGIN, NBT_INT_ARRAY_BEGIN, NBT_LONG_ARRAY_BEGIN, RelativeValue; parser rules nbtCompound, nbtByteArray, nbtIntArray, nbtLongArray, coordinate",
+      "protectedFragments": ["/setblock ${origin} minecraft:stone", "~ ~1 ^", "[B; 1b, 2b]", "[I; 1, 2, 3]", "[L; 1l, 2l]"]
+    },
+    {
+      "file": "valid-version-branches.mcfpp",
+      "source": "F:/Project_MCFPP/mcfpp-language-support/examples/idea-plugin-validation/src/main/mcfpp/scenarios/08_version_branches.mcfpp; preprocessor: F:/Project_MCFPP/MCFPP/src/main/kotlin/top/mcfpp/antlr/VersionPreprocessor.kt process(source,targetVersion) runs before ANTLR; mirrored by F:/Project_MCFPP/mcfpp-language-support/shared/src/main/java/top/mcfpp/language/VersionPreprocessor.java preprocess(source,targetVersion)",
+      "protectedFragments": ["#if MC >= 26.3\nfunc selectedVersion(): int { return 263 }\n#elif MC >= 1.21.8\nfunc selectedVersion(): int { return 1218 }\n#else\nfunc selectedVersion(): int { return 0 }\n#endif"]
+    }
+  ],
+  "invalid": [
+    {
+      "file": "invalid-unclosed-string.mcfpp",
+      "expectedRuleIds": ["syntax/unterminated-string"],
+      "source": "F:/Project_MCFPP/MCFPP/src/main/antlr/mcfppLexer.g4 rule LineString; intentionally missing closing quote"
+    },
+    {
+      "file": "invalid-unclosed-paren.mcfpp",
+      "expectedRuleIds": ["syntax/unmatched-delimiter"],
+      "source": "F:/Project_MCFPP/MCFPP/src/main/antlr/mcfppParser.g4 rules normalArgs and functionCall; intentionally missing closing parenthesis"
+    }
+  ],
+  "notes": [
+    "Valid fixtures are based on the cited current examples and grammar/preprocessor rules; they are not a substitute for compiler validation of semantic correctness.",
+    "Version directives are processed before ANTLR. The compiler preprocessor blanks directive and inactive-branch text while preserving offsets; the language-support preprocessor also records directive and inactive ranges. Keep the complete directive block byte-for-byte for printer regression checks, then validate the selected branch after preprocessing.",
+    "Invalid fixtures are limited to lexical or delimiter structure errors because this corpus has no parser-based semantic oracle. expectedRuleIds describe intended linter diagnostics."
+  ]
+}

@@ -1,0 +1,11 @@
+namespace fixtures.commands
+
+func announce(message: string) {
+    // A slash at expression position is arithmetic.
+    var quotient: int = 12 / 3
+    /say ${message} (${quotient})
+    var messageText: string = "value=${quotient}"
+    var poem: string = """First line
+Second line with ${message}
+"""
+}

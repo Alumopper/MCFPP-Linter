@@ -1,0 +1,9 @@
+namespace fixtures.versions
+
+#if MC >= 26.3
+func selectedVersion(): int { return 263 }
+#elif MC >= 1.21.8
+func selectedVersion(): int { return 1218 }
+#else
+func selectedVersion(): int { return 0 }
+#endif

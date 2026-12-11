@@ -1,0 +1,7 @@
+{
+  "plugins": ["mcfpp-linter/prettier"],
+  "tabWidth": 4,
+  "useTabs": false,
+  "printWidth": 100,
+  "endOfLine": "lf"
+}

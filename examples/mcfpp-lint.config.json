@@ -1,0 +1,8 @@
+{
+  "ignore": ["build/**", "generated/*.mcfpp"],
+  "rules": {
+    "no-trailing-whitespace": "error",
+    "no-duplicate-imports": "warning",
+    "no-mixed-indentation": "off"
+  }
+}

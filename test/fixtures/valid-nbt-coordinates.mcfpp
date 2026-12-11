@@ -1,0 +1,10 @@
+namespace fixtures.world
+
+func place(position: vec3, payload: nbt) {
+    var origin: vec3 = ~ ~1 ^
+    var compound: nbt = {id: "minecraft:stone", Count: 1b, Pos: [~ ~ ~]}
+    var bytes: nbt = [B; 1b, 2b]
+    var ints: nbt = [I; 1, 2, 3]
+    var longs: nbt = [L; 1l, 2l]
+    /setblock ${origin} minecraft:stone
+}

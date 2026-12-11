@@ -1,0 +1,15 @@
+namespace examples.linter
+
+abstract data Named {
+    abstract func name(): string
+}
+
+data Box<T> {
+    var value: T
+    constructor(value: T) { this.value = value }
+    func readValue(): T { return value }
+}
+
+func greet(message: string): string {
+    return """Hello, ${message}!"""
+}

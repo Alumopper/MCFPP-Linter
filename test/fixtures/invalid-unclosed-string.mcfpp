@@ -1,0 +1,3 @@
+func broken() {
+    var text: string = "missing end
+}

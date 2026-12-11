@@ -1,0 +1,34 @@
+{
+  "name": "mcfpp-linter",
+  "version": "0.1.0",
+  "description": "Lint and format MCFPP source files.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mcfpp-lint": "bin/mcfpp-lint.mjs"
+  },
+  "exports": {
+    ".": "./src/lint.mjs",
+    "./lint": "./src/lint.mjs",
+    "./lexer": "./src/lexer.mjs",
+    "./prettier": "./src/prettier-plugin.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "README.md",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "prettier": "^3.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "license": "MIT"
+}
